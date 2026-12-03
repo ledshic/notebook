@@ -1,0 +1,13 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import NoteArticle from '../../components/NoteArticle.astro';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  const translated = new Set((await getCollection('notesEn')).map(note => note.id));
+  return notes.map(note => ({ params: { id: note.id }, props: { note, hasAlternate: translated.has(note.id) } }));
+}
+interface Props { note: CollectionEntry<'notes'>; hasAlternate: boolean }
+const { note, hasAlternate } = Astro.props;
+---
+<NoteArticle locale="zh-CN" note={note} hasAlternate={hasAlternate} />

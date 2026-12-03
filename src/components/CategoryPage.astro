@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import NoteList from './NoteList.astro';
+import { categoryText, type Category } from '../categories';
+import { localPath, type Locale } from '../i18n';
+interface Props { locale: Locale; category: Category }
+const { locale, category } = Astro.props;
+const en = locale === 'en';
+const [title, description] = categoryText[category][locale];
+const notes = (await getCollection(en ? 'notesEn' : 'notes')).filter(note => note.data.category === category).sort((a,b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+---
+<Base locale={locale} route={`/categories/${category}/`} title={title + ' · ledshic'} description={description}>
+  <section class="category-page">
+    <a class="textlink" href={localPath(locale, '/#categories')}>{en ? 'Back to categories' : '返回分类'}</a>
+    <p class="eyebrow">NOTEBOOK</p>
+    <h1>{title}</h1><p class="lede">{description}</p>
+    {notes.length ? <NoteList locale={locale} notes={notes} /> : <p class="empty">{en ? 'No notes in this category yet.' : '这个分类还没有笔记。'}</p>}
+  </section>
+</Base>

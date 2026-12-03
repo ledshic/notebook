@@ -1,0 +1,46 @@
+---
+import { localPath, text, type Locale } from '../i18n';
+
+interface Props { locale: Locale; route?: string; title?: string; description?: string; hasAlternate?: boolean }
+const { locale, route = '/', hasAlternate = true } = Astro.props;
+const t = text[locale];
+const title = Astro.props.title ?? `ledshic · ${t.siteTitle}`;
+const description = Astro.props.description ?? t.description;
+const canonical = new URL(localPath(locale, route), Astro.site).href;
+const chinese = localPath('zh-CN', hasAlternate || locale === 'zh-CN' ? route : '/');
+const english = localPath('en', hasAlternate || locale === 'en' ? route : '/');
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142821">
+  <meta name="description" content={description}>
+  <title>{title}</title>
+  <link rel="canonical" href={canonical}>
+  {hasAlternate && <>
+  <link rel="alternate" hreflang="zh-CN" href={new URL(chinese, Astro.site).href}>
+  <link rel="alternate" hreflang="en" href={new URL(english, Astro.site).href}>
+  <link rel="alternate" hreflang="x-default" href={new URL(chinese, Astro.site).href}>
+  </>}
+  <link rel="icon" href={import.meta.env.BASE_URL.replace(/\/$/, "") + "/mark.svg"} type="image/svg+xml">
+  <link rel="stylesheet" href={import.meta.env.BASE_URL.replace(/\/$/, "") + "/styles.css"}>
+</head>
+<body>
+  <a class="skip" href="#main">{t.skip}</a>
+  <header class="bar shell" id="top">
+    <a class="brand" href={localPath(locale, '/#top')}><img src={import.meta.env.BASE_URL.replace(/\/$/, "") + "/mark.svg"} width="30" height="30" alt="">ledshic</a>
+    <div class="header-links">
+      <nav aria-label={t.nav}><a href={localPath(locale, '/#categories')}>{locale === 'en' ? 'Categories' : '分类'}</a><a href={locale === 'en' ? '/en/spaces/' : '/spaces/'}>{locale === 'en' ? 'Spaces' : '空间'}</a><a class="out" href="https://github.com/ledshic/notebook">GitHub</a></nav>
+      <nav class="language" aria-label={t.languages}>
+        <a href={english} lang="en" hreflang="en" aria-label={hasAlternate || locale === "en" ? "English" : "English home"} aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+        <span aria-hidden="true">/</span>
+        <a href={chinese} lang="zh-CN" hreflang="zh-CN" aria-label={hasAlternate || locale === "zh-CN" ? "简体中文" : "简体中文首页"} aria-current={locale === 'zh-CN' ? 'page' : undefined}>简中</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1"><slot /></main>
+  <footer class="shell foot"><span>© ledshic</span><a href={localPath(locale, '/#top')}>{t.top}</a></footer>
+</body>
+</html>

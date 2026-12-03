@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import NoteList from './NoteList.astro';
+import { localPath, type Locale } from '../i18n';
+import { categories, categoryText } from '../categories';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const notes = (await getCollection(en ? 'notesEn' : 'notes')).sort((a,b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+---
+<Base locale={locale}>
+  <section class="journal-intro">
+    <p class="eyebrow">LEDSHIC / NOTEBOOK</p>
+    <h1>{en ? 'Notebook' : '笔记博客'}<span>{en ? '.' : '。'}</span></h1>
+    <p class="lede">{en ? 'Notes on development, reading, ideas, and everyday life.' : '写代码、读过什么、想清楚了什么，以及日常里值得留下的小事。'}</p>
+  </section>
+  <section id="categories" class="journal-section">
+    <div class="sectionhead"><p class="eyebrow">{en ? 'INDEX' : 'INDEX / 分类'}</p><h2>{en ? 'Browse by category' : '按分类阅读'}</h2></div>
+    <ul class="chapter-grid">
+      {categories.map(category => {
+        const [title, description] = categoryText[category][locale];
+        const count = notes.filter(note => note.data.category === category).length;
+        return (
+          <li><a class="chapter" href={localPath(locale, `/categories/${category}/`)}>
+            <div><h3>{title}</h3><p>{description}</p></div>
+            <span class="chapter-count">{en ? `${count} ${count === 1 ? 'note' : 'notes'}` : `${count} 篇`}</span>
+          </a></li>
+        );
+      })}
+    </ul>
+  </section>
+  <section id="notes" class="notes journal-section">
+    <div class="sectionhead"><p class="eyebrow">{en ? 'ARCHIVE' : 'ARCHIVE / 全部'}</p><h2>{en ? 'All notes' : '全部笔记'}</h2></div>
+    <NoteList locale={locale} notes={notes} />
+  </section>
+</Base>

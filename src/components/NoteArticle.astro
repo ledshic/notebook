@@ -1,0 +1,20 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { localPath, text, type Locale } from '../i18n';
+
+import { categoryText } from '../categories';
+
+interface Props { locale: Locale; note: CollectionEntry<'notes'> | CollectionEntry<'notesEn'>; hasAlternate: boolean }
+const { locale, note, hasAlternate } = Astro.props;
+const t = text[locale];
+const { Content } = await render(note);
+---
+<Base locale={locale} hasAlternate={hasAlternate} route={`/notes/${note.id}/`} title={note.data.title + ' · ledshic'} description={note.data.description}>
+  <article class="article">
+    <a class="textlink" href={localPath(locale, `/categories/${note.data.category}/`)}>{locale === 'en' ? 'Back to ' + categoryText[note.data.category][locale][0] : '返回' + categoryText[note.data.category][locale][0]}</a>
+    <p class="eyebrow">{note.data.topic}</p>
+    <h1>{note.data.title}</h1>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

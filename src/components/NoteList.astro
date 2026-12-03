@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { localPath, type Locale } from '../i18n';
+interface Props { locale: Locale; notes: (CollectionEntry<'notes'> | CollectionEntry<'notesEn'>)[] }
+const { locale, notes } = Astro.props;
+const label = locale === 'en' ? 'Read the full note' : '阅读全文';
+---
+<div class="note-list">
+  {notes.map(({ id, data }) => (
+    <details>
+      <summary><span class="topic">{data.topic}</span><span class="notetitle">{data.title}</span><span class="toggle" aria-hidden="true"></span></summary>
+      <div class="entry"><p>{data.description}</p><a class="textlink" href={localPath(locale, `/notes/${id}/`)}>{label}<span class="sr-only">: {data.title}</span></a></div>
+    </details>
+  ))}
+</div>
