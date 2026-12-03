@@ -19,4 +19,12 @@ const jottingSchema = z.object({ date: z.iso.date() });
 const jottings = defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/jottings' }), schema: jottingSchema });
 const jottingsEn = defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/jottings-en' }), schema: jottingSchema });
 
-export const collections = { notes, notesEn, jottings, jottingsEn };
+const livingSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  updated: z.iso.date(),
+});
+const living = defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/living' }), schema: livingSchema });
+const livingEn = defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/living-en' }), schema: livingSchema });
+
+export const collections = { notes, notesEn, jottings, jottingsEn, living, livingEn };

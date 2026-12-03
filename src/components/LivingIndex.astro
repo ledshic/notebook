@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { localPath, text, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = text[locale];
+const entries = await getCollection(locale === 'en' ? 'livingEn' : 'living');
+entries.sort((a, b) => b.data.updated.localeCompare(a.data.updated) || a.id.localeCompare(b.id));
+---
+<Base locale={locale} route="/living-documents/" title={t.living + ' · ledshic'} description={t.livingIntro}>
+  <section class="category-page">
+    <p class="eyebrow">NOTEBOOK</p>
+    <h1>{t.living}</h1>
+    <p class="lede">{t.livingIntro}</p>
+    {entries.length ? (
+      <ul class="chapter-grid" role="list">
+        {entries.map(({ id, data }) => (
+          <li><a class="chapter" href={localPath(locale, `/living-documents/${id}/`)}>
+            <div><h2>{data.title}</h2><p>{data.description}</p>
+            <small>{t.updated} <time datetime={data.updated}>{data.updated}</time></small></div>
+            <span aria-hidden="true">→</span>
+          </a></li>
+        ))}
+      </ul>
+    ) : <p class="empty">{t.livingEmpty}</p>}
+  </section>
+</Base>

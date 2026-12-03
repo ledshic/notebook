@@ -1,0 +1,13 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import LivingDocument from "../../../components/LivingDocument.astro";
+
+export async function getStaticPaths() {
+  const documents = await getCollection('livingEn');
+  const translated = new Set((await getCollection('living')).map(entry => entry.id));
+  return documents.map(entry => ({ params: { id: entry.id }, props: { entry, hasAlternate: translated.has(entry.id) } }));
+}
+interface Props { entry: CollectionEntry<'livingEn'>; hasAlternate: boolean }
+const { entry, hasAlternate } = Astro.props;
+---
+<LivingDocument locale="en" entry={entry} hasAlternate={hasAlternate} />

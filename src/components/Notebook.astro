@@ -1,37 +1,25 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import NoteList from './NoteList.astro';
-import { localPath, type Locale } from '../i18n';
-import { categories, categoryText } from '../categories';
+import { localPath, text, type Locale } from '../i18n';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
-const en = locale === 'en';
-const notes = (await getCollection(en ? 'notesEn' : 'notes')).sort((a,b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+const t = text[locale];
 ---
 <Base locale={locale}>
   <section class="journal-intro">
     <p class="eyebrow">LEDSHIC / NOTEBOOK</p>
-    <h1>{en ? 'Notebook' : '笔记博客'}<span>{en ? '.' : '。'}</span></h1>
-    <p class="lede">{en ? 'Notes on development, reading, ideas, and everyday life.' : '写代码、读过什么、想清楚了什么，以及日常里值得留下的小事。'}</p>
+    <h1>{t.siteTitle}<span>{locale === 'en' ? '.' : '。'}</span></h1>
+    <p class="lede">{locale === 'en' ? 'Finished pieces, evolving references, and thoughts in passing.' : '有些笔记写完就归档，有些值得放在原处慢慢补，还有些只需先记下来。'}</p>
   </section>
-  <section id="categories" class="journal-section">
-    <div class="sectionhead"><p class="eyebrow">{en ? 'INDEX' : 'INDEX / 分类'}</p><h2>{en ? 'Browse by category' : '按分类阅读'}</h2></div>
-    <ul class="chapter-grid">
-      {categories.map(category => {
-        const [title, description] = categoryText[category][locale];
-        const count = notes.filter(note => note.data.category === category).length;
-        return (
-          <li><a class="chapter" href={localPath(locale, `/categories/${category}/`)}>
-            <div><h3>{title}</h3><p>{description}</p></div>
-            <span class="chapter-count">{en ? `${count} ${count === 1 ? 'note' : 'notes'}` : `${count} 篇`}</span>
-          </a></li>
-        );
-      })}
+  <section class="journal-section" aria-label={t.siteTitle}>
+    <ul class="chapter-grid" role="list">
+      <li id="categories"><a id="notes" class="chapter" href={localPath(locale, '/articles/')}>
+        <div><h2>{t.articles}</h2><p>{t.articlesIntro}</p></div><span aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="chapter" href={localPath(locale, '/living-documents/')}>
+        <div><h2>{t.living}</h2><p>{t.livingIntro}</p></div><span aria-hidden="true">→</span>
+      </a></li>
     </ul>
-  </section>
-  <section id="notes" class="notes journal-section">
-    <div class="sectionhead"><p class="eyebrow">{en ? 'ARCHIVE' : 'ARCHIVE / 全部'}</p><h2>{en ? 'All notes' : '全部笔记'}</h2></div>
-    <NoteList locale={locale} notes={notes} />
+    <p class="notebook-jottings"><a class="textlink" href={localPath(locale, '/jottings/')}>{t.jottings}</a> · {t.jottingsIntro}</p>
   </section>
 </Base>

@@ -32,7 +32,12 @@ const english = localPath('en', hasAlternate || locale === 'en' ? route : '/');
   <header class="bar shell" id="top">
     <a class="brand" href={localPath(locale, '/#top')}><img src={import.meta.env.BASE_URL.replace(/\/$/, "") + "/mark.svg"} width="30" height="30" alt="">ledshic</a>
     <div class="header-links">
-      <nav aria-label={t.nav}><a href={localPath(locale, '/#categories')}>{locale === 'en' ? 'Categories' : '分类'}</a><a href={localPath(locale, '/jottings/')} aria-current={route === '/jottings/' ? 'page' : undefined}>{t.jottings}</a><a href={locale === 'en' ? '/en/spaces/' : '/spaces/'}>{locale === 'en' ? 'Spaces' : '空间'}</a><a class="out" href="https://github.com/ledshic/notebook">GitHub</a></nav>
+      <nav aria-label={t.nav}>
+        <a href={localPath(locale, '/articles/')} aria-current={route === '/articles/' ? 'page' : route.startsWith('/articles/') || route.startsWith('/notes/') ? 'location' : undefined}>{t.articles}</a>
+        <a href={localPath(locale, '/living-documents/')} aria-current={route === '/living-documents/' ? 'page' : route.startsWith('/living-documents/') ? 'location' : undefined}>{t.living}</a>
+        <a href={localPath(locale, '/jottings/')} aria-current={route === '/jottings/' ? 'page' : undefined}>{t.jottings}</a>
+        <a href={locale === 'en' ? '/en/spaces/' : '/spaces/'}>{locale === 'en' ? 'Spaces' : '空间'}</a>
+      </nav>
       <nav class="language" aria-label={t.languages}>
         <a href={english} lang="en" hreflang="en" aria-label={hasAlternate || locale === "en" ? "English" : "English home"} aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
         <span aria-hidden="true">/</span>
@@ -41,6 +46,6 @@ const english = localPath('en', hasAlternate || locale === 'en' ? route : '/');
     </div>
   </header>
   <main id="main" class="shell" tabindex="-1"><slot /></main>
-  <footer class="shell foot"><span>© ledshic</span><a href={localPath(locale, '/#top')}>{t.top}</a></footer>
+  <footer class="shell foot"><span>© ledshic · <a href="https://github.com/ledshic/notebook">GitHub</a></span><a href={localPath(locale, '/#top')}>{t.top}</a></footer>
 </body>
 </html>

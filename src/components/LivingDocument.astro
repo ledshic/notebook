@@ -1,0 +1,21 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { localPath, text, type Locale } from '../i18n';
+interface Props {
+  locale: Locale;
+  entry: CollectionEntry<'living'> | CollectionEntry<'livingEn'>;
+  hasAlternate: boolean;
+}
+const { locale, entry, hasAlternate } = Astro.props;
+const t = text[locale];
+const { Content } = await render(entry);
+---
+<Base locale={locale} hasAlternate={hasAlternate} route={`/living-documents/${entry.id}/`} title={entry.data.title + ' · ledshic'} description={entry.data.description}>
+  <article class="article">
+    <a class="textlink" href={localPath(locale, '/living-documents/')}>{t.living}</a>
+    <h1>{entry.data.title}</h1>
+    <p class="document-updated">{t.updated} <time datetime={entry.data.updated}>{entry.data.updated}</time></p>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

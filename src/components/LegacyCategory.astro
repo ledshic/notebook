@@ -1,0 +1,19 @@
+---
+import { categoryText, type Category } from '../categories';
+import { localPath, type Locale } from '../i18n';
+interface Props { locale: Locale; category: Category }
+const { locale, category } = Astro.props;
+const target = localPath(locale, `/articles/categories/${category}/`);
+const [title] = categoryText[category][locale];
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title} · ledshic</title>
+    <link rel="canonical" href={new URL(target, Astro.site).href}>
+    <meta http-equiv="refresh" content={'0;url=' + target}>
+  </head>
+  <body><a href={target}>{title}</a></body>
+</html>
