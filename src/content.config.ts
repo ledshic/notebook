@@ -15,4 +15,8 @@ const schema = z.object({
 const notes = defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/notes' }), schema });
 const notesEn = defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/notes-en' }), schema });
 
-export const collections = { notes, notesEn };
+const jottingSchema = z.object({ date: z.iso.date() });
+const jottings = defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/jottings' }), schema: jottingSchema });
+const jottingsEn = defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/jottings-en' }), schema: jottingSchema });
+
+export const collections = { notes, notesEn, jottings, jottingsEn };

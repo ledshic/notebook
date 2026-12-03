@@ -10,6 +10,8 @@ export const text = {
     browse: '翻阅笔记', notebook: '技术笔记', notebookIntro: '从一个具体问题开始。',
     aboutTitle: '关于这个站', aboutCopy: '主要关注 JavaScript、TypeScript 和 Web 工程，也在摸索 Node.js、BFF 和个人 Agent 的做法。这个站从几篇短笔记起步，源码在 GitHub。',
     source: '查看本站源码',
+    jottings: '随记', jottingsIntro: '没想完的问题、临时的联想，还有后来改了主意的事。',
+    jottingsEmpty: '还没有随记。', jottingLink: '随记链接',
   },
   en: {
     siteTitle: 'Notebook', description: 'Notes by ledshic on development, reading, ideas, and everyday life.',
@@ -20,6 +22,8 @@ export const text = {
     browse: 'Browse notes', notebook: 'Technical notes', notebookIntro: 'Start with a concrete problem.',
     aboutTitle: 'About this site', aboutCopy: 'I work mainly with JavaScript, TypeScript, and the web. I’m also exploring Node.js, backend-for-frontend design, and personal agents. This site started with a few short notes. The source is on GitHub.',
     source: 'View the source',
+    jottings: 'Jottings', jottingsIntro: 'Open questions, passing connections, and things I’ve changed my mind about.',
+    jottingsEmpty: 'No jottings yet.', jottingLink: 'Link to this jotting',
   },
 } as const;
 
